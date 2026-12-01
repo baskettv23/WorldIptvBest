@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="g" x1="39" y1="44" x2="69" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E90FF"/>
+      <stop offset="1" stop-color="#7B2FF7"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="#05060A"/>
+  <path d="M46,22 A11,11 0 0 1 62,22" fill="none" stroke="#1E90FF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M40.5,17 A19,19 0 0 1 67.5,17" fill="none" stroke="#7B2FF7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M54,38 L46,29 M54,38 L62,29" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M30,38 H78 A6,6 0 0 1 84,44 V74 A6,6 0 0 1 78,80 H30 A6,6 0 0 1 24,74 V44 A6,6 0 0 1 30,38 Z" fill="#0B0F1A" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M44,86 H64" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M39,59 A15,15 0 1 0 69,59 A15,15 0 1 0 39,59 Z" fill="url(#g)"/>
+  <path d="M54,44 A7,15 0 1 0 54,74 A7,15 0 1 0 54,44 Z M39,59 H69 M42,51.5 H66 M42,66.5 H66" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wib_black">#FF05060A</color>
+    <color name="wib_blue">#FF1E90FF</color>
+    <color name="wib_purple">#FF7B2FF7</color>
+    <color name="wib_white">#FFFFFFFF</color>
+    <color name="ic_launcher_background">#FF05060A</color>
+</resources>

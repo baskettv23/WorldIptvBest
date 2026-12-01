@@ -1,0 +1,38 @@
+package com.worldiptvbest.app.di
+
+import android.content.Context
+import com.worldiptvbest.app.core.net.HttpClients
+import com.worldiptvbest.app.core.security.SecureStore
+import com.worldiptvbest.app.data.backup.BackupManager
+import com.worldiptvbest.app.data.db.AppDatabase
+import com.worldiptvbest.app.data.epg.EpgRepository
+import com.worldiptvbest.app.data.iptv.LibraryRepository
+import com.worldiptvbest.app.data.iptv.PlaylistRepository
+import com.worldiptvbest.app.data.realdebrid.RealDebridRepository
+import com.worldiptvbest.app.data.settings.SettingsRepository
+import com.worldiptvbest.app.data.tmdb.TmdbRepository
+import com.worldiptvbest.app.data.torbox.TorBoxRepository
+import com.worldiptvbest.app.data.torrents.ArchiveTorrentSource
+import com.worldiptvbest.app.data.update.UpdateRepository
+
+/** Inyección de dependencias manual: un único punto de creación de módulos. */
+class AppContainer(context: Context) {
+    private val app = context.applicationContext
+
+    val http = HttpClients.base(app.cacheDir)
+    val secureStore = SecureStore(app)
+    val database = AppDatabase.build(app)
+    val settings = SettingsRepository(app)
+
+    val playlists = PlaylistRepository(app, database, http)
+    val library = LibraryRepository(database)
+    val epg = EpgRepository(database, http, app.cacheDir)
+
+    val tmdb = TmdbRepository(http, secureStore)
+    val realDebrid = RealDebridRepository(http, secureStore)
+    val torBox = TorBoxRepository(http, secureStore)
+    val legalTorrents = ArchiveTorrentSource(http)
+
+    val updates = UpdateRepository(app, http)
+    val backup = BackupManager(app, database, playlists, settings)
+}
