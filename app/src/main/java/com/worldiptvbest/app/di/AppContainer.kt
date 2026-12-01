@@ -2,6 +2,9 @@ package com.worldiptvbest.app.di
 
 import android.content.Context
 import com.worldiptvbest.app.core.net.HttpClients
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import com.worldiptvbest.app.core.security.SecureStore
 import com.worldiptvbest.app.data.backup.BackupManager
 import com.worldiptvbest.app.data.db.AppDatabase
@@ -13,11 +16,15 @@ import com.worldiptvbest.app.data.settings.SettingsRepository
 import com.worldiptvbest.app.data.tmdb.TmdbRepository
 import com.worldiptvbest.app.data.torbox.TorBoxRepository
 import com.worldiptvbest.app.data.torrents.LegalTorrentsRepository
+import com.worldiptvbest.app.data.transfer.TransferClient
 import com.worldiptvbest.app.data.update.UpdateRepository
 
 /** Inyección de dependencias manual: un único punto de creación de módulos. */
 class AppContainer(context: Context) {
     private val app = context.applicationContext
+
+    /** Ámbito de vida de la app para tareas que deben terminar aunque se cierre una pantalla. */
+    val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     val http = HttpClients.base(app.cacheDir)
     val secureStore = SecureStore(app)
@@ -34,5 +41,6 @@ class AppContainer(context: Context) {
     val legalTorrents = LegalTorrentsRepository(http, app.filesDir)
 
     val updates = UpdateRepository(app, http)
-    val backup = BackupManager(app, database, playlists, settings)
+    val backup = BackupManager(app, database, playlists, settings, secureStore)
+    val transfer = TransferClient(http, backup)
 }

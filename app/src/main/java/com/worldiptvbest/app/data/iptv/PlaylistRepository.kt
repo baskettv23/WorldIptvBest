@@ -54,6 +54,24 @@ class PlaylistRepository(
             refresh(id)
         }
 
+    /** Guarda una lista remota sin descargarla todavía (se actualiza después). */
+    suspend fun insertUrl(name: String, url: String, epgUrl: String?, userAgent: String?): Result<Long> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val cleanUrl = UrlValidator.validate(url, "La URL de la lista").getOrThrow()
+                val cleanEpg = epgUrl?.takeIf { it.isNotBlank() }?.let { UrlValidator.validate(it, "La URL EPG").getOrNull() }
+                db.playlists().insert(
+                    PlaylistEntity(
+                        name = name.trim().ifBlank { Uri.parse(cleanUrl).host ?: "Lista IPTV" },
+                        sourceType = SourceType.URL,
+                        source = cleanUrl,
+                        epgUrl = cleanEpg,
+                        userAgent = userAgent?.trim()?.takeIf { it.isNotEmpty() }
+                    )
+                )
+            }
+        }
+
     /** Importa un archivo local (copiado al almacenamiento privado de la app para poder recargarlo). */
     suspend fun addFromFile(name: String, uri: Uri): Result<Int> = withContext(Dispatchers.IO) {
         runCatching {

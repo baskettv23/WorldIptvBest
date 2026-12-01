@@ -23,6 +23,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.worldiptvbest.app.BuildConfig
@@ -97,6 +99,9 @@ fun SettingsScreen(
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) vm.restoreBackup(uri)
     }
+    val scanLauncher = rememberLauncherForActivityResult(ScanContract()) { result -> vm.onQrScanned(result.contents) }
+    val transferTarget by vm.transferTarget.collectAsStateWithLifecycle()
+    val hasCamera = remember { context.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_CAMERA_ANY) }
 
     MessageHost(vm) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(bottom = 32.dp)) {
@@ -122,6 +127,25 @@ fun SettingsScreen(
             }
             item { SettingItem(Icons.Outlined.PlayCircle, stringResource(R.string.settings_player), "Búfer, reanudar, audio") { onOpen(com.worldiptvbest.app.ui.navigation.Routes.SETTINGS_PLAYER) } }
             item { SettingItem(Icons.Outlined.ClosedCaption, stringResource(R.string.settings_subtitles), "Idioma, tamaño y fondo") { onOpen(com.worldiptvbest.app.ui.navigation.Routes.SETTINGS_PLAYER) } }
+
+            item { Header("Pasar a otro dispositivo") }
+            if (hasCamera) {
+                item {
+                    SettingItem(Icons.Outlined.QrCodeScanner, "Enviar configuración a la TV (QR)", "Escanea el QR que muestra la otra pantalla") {
+                        scanLauncher.launch(
+                            ScanOptions()
+                                .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+                                .setPrompt("Escanea el QR de «Recibir configuración»")
+                                .setBeepEnabled(false)
+                        )
+                    }
+                }
+            }
+            item {
+                SettingItem(Icons.Outlined.QrCode2, "Recibir configuración (QR)", "Muestra un QR en esta pantalla (ideal en Google TV)") {
+                    onOpen(com.worldiptvbest.app.ui.navigation.Routes.SETTINGS_RECEIVE)
+                }
+            }
 
             item { Header(stringResource(R.string.settings_section_data)) }
             item { SettingItem(Icons.Outlined.CleaningServices, stringResource(R.string.settings_cache), "Imágenes y archivos temporales") { vm.clearCache(context) } }
@@ -162,6 +186,29 @@ fun SettingsScreen(
                     if (lang == "system") LocaleListCompat.getEmptyLocaleList() else LocaleListCompat.forLanguageTags(lang)
                 )
             }
+        )
+    }
+    transferTarget?.let { target ->
+        var includeKeys by remember { mutableStateOf(true) }
+        AlertDialog(
+            onDismissRequest = { vm.transferTarget.value = null },
+            title = { Text("Enviar a ${target.label}") },
+            text = {
+                Column {
+                    Text("Se enviarán tus listas, favoritos y ajustes por la red local.")
+                    Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(checked = includeKeys, onCheckedChange = { includeKeys = it })
+                        Text("Incluir claves de TMDB, Real-Debrid y TorBox")
+                    }
+                    Text(
+                        "Envíalas solo a un dispositivo tuyo.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            },
+            confirmButton = { TextButton(onClick = { vm.sendConfig(includeKeys) }) { Text("Enviar") } },
+            dismissButton = { TextButton(onClick = { vm.transferTarget.value = null }) { Text(stringResource(R.string.action_cancel)) } }
         )
     }
     if (historyDialog) {

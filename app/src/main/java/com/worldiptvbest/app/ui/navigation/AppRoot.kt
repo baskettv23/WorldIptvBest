@@ -48,6 +48,7 @@ import com.worldiptvbest.app.ui.screens.settings.SettingsScreen
 import com.worldiptvbest.app.ui.screens.settings.TmdbSettingsScreen
 import com.worldiptvbest.app.ui.screens.settings.UpdatesScreen
 import com.worldiptvbest.app.ui.screens.torrents.TorrentsScreen
+import com.worldiptvbest.app.ui.screens.transfer.ReceiveScreen
 import com.worldiptvbest.app.ui.theme.WibColors
 import kotlinx.coroutines.launch
 
@@ -69,6 +70,7 @@ private fun titleFor(route: String?): String {
         Routes.SETTINGS_PLAYER -> stringResource(R.string.settings_player)
         Routes.SETTINGS_UPDATES -> stringResource(R.string.settings_updates)
         Routes.SETTINGS_ABOUT -> stringResource(R.string.settings_about)
+        Routes.SETTINGS_RECEIVE -> "Recibir configuración"
         else -> ""
     }
 }
@@ -221,6 +223,7 @@ fun AppRoot(container: AppContainer, settings: AppSettings?) {
                 composable(Routes.SETTINGS_PLAYER) { PlayerSettingsScreen() }
                 composable(Routes.SETTINGS_UPDATES) { UpdatesScreen() }
                 composable(Routes.SETTINGS_ABOUT) { AboutScreen() }
+                composable(Routes.SETTINGS_RECEIVE) { ReceiveScreen() }
             }
         }
     }

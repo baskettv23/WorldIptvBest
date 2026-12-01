@@ -10,6 +10,7 @@ import com.worldiptvbest.app.core.net.ErrorMapper
 import com.worldiptvbest.app.core.net.UrlValidator
 import com.worldiptvbest.app.core.util.Format
 import com.worldiptvbest.app.data.settings.AppSettings
+import com.worldiptvbest.app.data.transfer.TransferClient
 import com.worldiptvbest.app.di.AppContainer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -129,6 +130,29 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     }
 
     private fun dirSize(f: File): Long = if (f.isFile) f.length() else f.listFiles()?.sumOf { dirSize(it) } ?: 0L
+
+    // ----- Transferencia por QR -----
+    val transferTarget = MutableStateFlow<TransferClient.Target?>(null)
+
+    fun onQrScanned(contents: String?) {
+        if (contents == null) return
+        c.transfer.parseQr(contents)
+            .onSuccess { transferTarget.value = it }
+            .onFailure { message.value = it.message }
+    }
+
+    fun sendConfig(includeSecrets: Boolean) {
+        val target = transferTarget.value ?: return
+        transferTarget.value = null
+        viewModelScope.launch {
+            working.value = true
+            message.value = "Enviando a ${target.label}…"
+            c.transfer.send(target, includeSecrets)
+                .onSuccess { message.value = it }
+                .onFailure { message.value = it.message }
+            working.value = false
+        }
+    }
 
     // ----- Copias de seguridad -----
     fun exportBackup(uri: Uri) {

@@ -1,5 +1,10 @@
 # Historial de versiones
 
+## 1.3.0
+- **Transferencia por QR** para instalar en Google TV / Android TV: en la TV abre *Ajustes → Recibir configuración (QR)* y escanéalo desde el móvil (*Ajustes → Enviar configuración a la TV*). Pasa listas, favoritos, ajustes y, si quieres, las claves de TMDB, Real-Debrid y TorBox.
+- Sin la app en el móvil: al escanear el QR con la cámara se abre un formulario web para enviar una lista y claves.
+- Al restaurar una copia de seguridad, los ajustes se mezclan con los actuales en lugar de reiniciarlos.
+
 ## 1.2.1
 - Navegador: el menú lateral ya no se abre al deslizar sobre la página web (se abre con el botón ☰).
 
