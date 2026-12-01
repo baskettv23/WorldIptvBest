@@ -6,6 +6,11 @@ on:
     tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión a publicar como Release (ej. 1.0.0). Vacío = solo compilar.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -18,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -30,6 +35,8 @@ jobs:
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             NAME="${GITHUB_REF#refs/tags/v}"
+          elif [[ -n "${{ github.event.inputs.version }}" ]]; then
+            NAME="${{ github.event.inputs.version }}"
           else
             NAME="1.0.0"
           fi
@@ -72,9 +79,11 @@ jobs:
           path: dist/*
 
       - name: Publicar GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.version != ''
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.version.outputs.name }}
+          target_commitish: ${{ github.sha }}
           name: WORLD IPTVBEST ${{ steps.version.outputs.name }}
           body_path: CHANGELOG.md
           files: |
