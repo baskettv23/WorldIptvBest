@@ -98,6 +98,8 @@ fun AppRoot(container: AppContainer, settings: AppSettings?) {
 
     ModalNavigationDrawer(
         drawerState = drawerState,
+        // En el navegador el gesto de deslizar se reserva para la página web; el menú se abre con ☰.
+        gesturesEnabled = drawerState.isOpen || section != Section.BROWSER,
         drawerContent = {
             ModalDrawerSheet {
                 Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {

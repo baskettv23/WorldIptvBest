@@ -1,5 +1,8 @@
 # Historial de versiones
 
+## 1.2.1
+- Navegador: el menú lateral ya no se abre al deslizar sobre la página web (se abre con el botón ☰).
+
 ## 1.2.0
 - Nuevo **Navegador** (menú lateral): busca en DuckDuckGo, Google o Bing, o escribe una dirección. Atrás, adelante, recargar e inicio.
 - Si abres un enlace .m3u/.m3u8, puedes añadirlo directamente como lista IPTV.
