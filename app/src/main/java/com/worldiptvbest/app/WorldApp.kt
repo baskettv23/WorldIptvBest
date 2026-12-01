@@ -25,6 +25,7 @@ class WorldApp : Application(), ImageLoaderFactory {
 
     /** Tareas al arrancar: actualización automática de listas y de la guía EPG si corresponde. */
     private suspend fun startupTasks() {
+        container.profiles.ensureDefault()
         val s = container.settings.current()
         if (s.autoRefreshPlaylists) {
             container.playlists.getAll().filter {

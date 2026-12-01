@@ -61,7 +61,13 @@ class SettingsRepository(private val context: Context) {
         val AUTO_REFRESH = booleanPreferencesKey("auto_refresh_playlists")
         val CHECK_UPDATES = booleanPreferencesKey("check_updates")
         val KEEP_SCREEN = booleanPreferencesKey("keep_screen_on")
+        val ACTIVE_PROFILE = longPreferencesKey("active_profile")
     }
+
+    /** Perfil activo (no forma parte de las copias de seguridad). */
+    val activeProfileId: Flow<Long> = context.dataStore.data.map { it[Keys.ACTIVE_PROFILE] ?: 1L }
+
+    suspend fun setActiveProfile(id: Long) = context.dataStore.edit { it[Keys.ACTIVE_PROFILE] = id }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
         val d = AppSettings()

@@ -17,6 +17,7 @@ import com.worldiptvbest.app.data.settings.AppSettings
 import com.worldiptvbest.app.data.settings.ThemeMode
 import com.worldiptvbest.app.ui.navigation.AppRoot
 import com.worldiptvbest.app.ui.screens.splash.SplashIntro
+import com.worldiptvbest.app.ui.screens.profiles.ProfilesScreen
 import com.worldiptvbest.app.ui.theme.WorldTheme
 
 class MainActivity : AppCompatActivity() {
@@ -32,10 +33,14 @@ class MainActivity : AppCompatActivity() {
             WorldTheme(themeMode = settings?.themeMode ?: ThemeMode.DARK) {
                 Surface(color = MaterialTheme.colorScheme.background) {
                     var showIntro by rememberSaveable { mutableStateOf(firstLaunch) }
-                    if (showIntro) {
-                        SplashIntro(onFinished = { showIntro = false })
-                    } else {
-                        AppRoot(container, settings)
+                    // «¿Quién está viendo?» al abrir la app cuando hay más de un perfil.
+                    var profilePicked by rememberSaveable { mutableStateOf(!firstLaunch) }
+                    val profiles by container.profiles.profiles.collectAsStateWithLifecycle(initialValue = null)
+                    when {
+                        showIntro -> SplashIntro(onFinished = { showIntro = false })
+                        !profilePicked && profiles == null -> Unit
+                        !profilePicked && (profiles?.size ?: 0) > 1 -> ProfilesScreen(onPicked = { profilePicked = true })
+                        else -> AppRoot(container, settings)
                     }
                 }
             }

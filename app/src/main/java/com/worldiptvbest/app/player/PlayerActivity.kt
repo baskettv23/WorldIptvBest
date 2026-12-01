@@ -285,7 +285,7 @@ class PlayerActivity : AppCompatActivity() {
         exo.playWhenReady = true
 
         lifecycleScope.launch {
-            isFavorite = container.database.favorites().exists(p.url)
+            isFavorite = container.library.isFavorite(p.url)
             if (p.type != ContentType.LIVE && settings.resumePlayback) {
                 val pos = container.library.resumePosition(p.url)
                 if (pos > 0) exo.seekTo(pos)

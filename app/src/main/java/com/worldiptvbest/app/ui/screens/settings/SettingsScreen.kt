@@ -119,6 +119,7 @@ fun SettingsScreen(
             item { SettingItem(Icons.Outlined.CloudQueue, stringResource(R.string.settings_torbox), "API key", onOpenPremium) }
 
             item { Header(stringResource(R.string.settings_section_app)) }
+            item { SettingItem(Icons.Outlined.Face, "Perfiles", "Crea perfiles con emojis épicos; cada uno con sus favoritos e historial") { onOpen(com.worldiptvbest.app.ui.navigation.Routes.PROFILES) } }
             item {
                 SettingItem(Icons.Outlined.Language, stringResource(R.string.settings_language), languageLabel(s.language)) { langDialog = true }
             }

@@ -11,6 +11,7 @@ import com.worldiptvbest.app.data.db.AppDatabase
 import com.worldiptvbest.app.data.epg.EpgRepository
 import com.worldiptvbest.app.data.iptv.LibraryRepository
 import com.worldiptvbest.app.data.iptv.PlaylistRepository
+import com.worldiptvbest.app.data.profiles.ProfileRepository
 import com.worldiptvbest.app.data.realdebrid.RealDebridRepository
 import com.worldiptvbest.app.data.settings.SettingsRepository
 import com.worldiptvbest.app.data.tmdb.TmdbRepository
@@ -32,7 +33,8 @@ class AppContainer(context: Context) {
     val settings = SettingsRepository(app)
 
     val playlists = PlaylistRepository(app, database, http)
-    val library = LibraryRepository(database)
+    val profiles = ProfileRepository(database, settings, appScope)
+    val library = LibraryRepository(database, profiles)
     val epg = EpgRepository(database, http, app.cacheDir)
 
     val tmdb = TmdbRepository(http, secureStore)
@@ -41,6 +43,6 @@ class AppContainer(context: Context) {
     val legalTorrents = LegalTorrentsRepository(http, app.filesDir)
 
     val updates = UpdateRepository(app, http)
-    val backup = BackupManager(app, database, playlists, settings, secureStore)
+    val backup = BackupManager(app, database, playlists, settings, secureStore, profiles)
     val transfer = TransferClient(http, backup)
 }

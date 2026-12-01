@@ -110,12 +110,36 @@ interface ChannelDao {
 }
 
 @Dao
-interface FavoriteDao {
-    @Query("SELECT * FROM favorites ORDER BY addedAt DESC")
-    fun observeAll(): Flow<List<FavoriteEntity>>
+interface ProfileDao {
+    @Query("SELECT * FROM profiles ORDER BY createdAt ASC")
+    fun observeAll(): Flow<List<ProfileEntity>>
 
-    @Query("SELECT url FROM favorites")
-    fun observeUrls(): Flow<List<String>>
+    @Query("SELECT * FROM profiles ORDER BY createdAt ASC")
+    suspend fun getAll(): List<ProfileEntity>
+
+    @Query("SELECT * FROM profiles WHERE id = :id")
+    suspend fun getById(id: Long): ProfileEntity?
+
+    @Insert
+    suspend fun insert(profile: ProfileEntity): Long
+
+    @Update
+    suspend fun update(profile: ProfileEntity)
+
+    @Query("DELETE FROM profiles WHERE id = :id")
+    suspend fun delete(id: Long)
+
+    @Query("SELECT COUNT(*) FROM profiles")
+    suspend fun count(): Int
+}
+
+@Dao
+interface FavoriteDao {
+    @Query("SELECT * FROM favorites WHERE profileId = :profileId ORDER BY addedAt DESC")
+    fun observeAll(profileId: Long): Flow<List<FavoriteEntity>>
+
+    @Query("SELECT url FROM favorites WHERE profileId = :profileId")
+    fun observeUrls(profileId: Long): Flow<List<String>>
 
     @Query("SELECT * FROM favorites")
     suspend fun getAll(): List<FavoriteEntity>
@@ -126,35 +150,38 @@ interface FavoriteDao {
     @Upsert
     suspend fun upsertAll(favorites: List<FavoriteEntity>)
 
-    @Query("DELETE FROM favorites WHERE url = :url")
-    suspend fun delete(url: String)
+    @Query("DELETE FROM favorites WHERE profileId = :profileId AND url = :url")
+    suspend fun delete(profileId: Long, url: String)
 
-    @Query("SELECT EXISTS(SELECT 1 FROM favorites WHERE url = :url)")
-    suspend fun exists(url: String): Boolean
+    @Query("SELECT EXISTS(SELECT 1 FROM favorites WHERE profileId = :profileId AND url = :url)")
+    suspend fun exists(profileId: Long, url: String): Boolean
+
+    @Query("DELETE FROM favorites WHERE profileId = :profileId")
+    suspend fun deleteForProfile(profileId: Long)
 }
 
 @Dao
 interface HistoryDao {
-    @Query("SELECT * FROM history ORDER BY watchedAt DESC LIMIT 300")
-    fun observeAll(): Flow<List<HistoryEntity>>
+    @Query("SELECT * FROM history WHERE profileId = :profileId ORDER BY watchedAt DESC LIMIT 300")
+    fun observeAll(profileId: Long): Flow<List<HistoryEntity>>
 
-    @Query("SELECT * FROM history WHERE type != 'LIVE' AND durationMs > 0 AND positionMs > 15000 AND positionMs < durationMs - 60000 ORDER BY watchedAt DESC LIMIT 20")
-    fun observeContinueWatching(): Flow<List<HistoryEntity>>
+    @Query("SELECT * FROM history WHERE profileId = :profileId AND type != 'LIVE' AND durationMs > 0 AND positionMs > 15000 AND positionMs < durationMs - 60000 ORDER BY watchedAt DESC LIMIT 20")
+    fun observeContinueWatching(profileId: Long): Flow<List<HistoryEntity>>
 
-    @Query("SELECT * FROM history WHERE url = :url")
-    suspend fun get(url: String): HistoryEntity?
+    @Query("SELECT * FROM history WHERE profileId = :profileId AND url = :url")
+    suspend fun get(profileId: Long, url: String): HistoryEntity?
 
     @Upsert
     suspend fun upsert(item: HistoryEntity)
 
-    @Query("DELETE FROM history WHERE url = :url")
-    suspend fun delete(url: String)
+    @Query("DELETE FROM history WHERE profileId = :profileId AND url = :url")
+    suspend fun delete(profileId: Long, url: String)
 
-    @Query("DELETE FROM history")
-    suspend fun clear()
+    @Query("DELETE FROM history WHERE profileId = :profileId")
+    suspend fun clear(profileId: Long)
 
-    @Query("DELETE FROM history WHERE watchedAt < :cutoff")
-    suspend fun deleteOlderThan(cutoff: Long)
+    @Query("DELETE FROM history WHERE profileId = :profileId AND watchedAt < :cutoff")
+    suspend fun deleteOlderThan(profileId: Long, cutoff: Long)
 }
 
 @Dao

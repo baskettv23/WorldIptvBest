@@ -49,6 +49,10 @@ import com.worldiptvbest.app.ui.screens.settings.TmdbSettingsScreen
 import com.worldiptvbest.app.ui.screens.settings.UpdatesScreen
 import com.worldiptvbest.app.ui.screens.torrents.TorrentsScreen
 import com.worldiptvbest.app.ui.screens.transfer.ReceiveScreen
+import com.worldiptvbest.app.ui.screens.profiles.ProfileAvatar
+import com.worldiptvbest.app.ui.screens.profiles.ProfilesScreen
+import androidx.compose.foundation.clickable
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.worldiptvbest.app.ui.theme.WibColors
 import kotlinx.coroutines.launch
 
@@ -71,6 +75,7 @@ private fun titleFor(route: String?): String {
         Routes.SETTINGS_UPDATES -> stringResource(R.string.settings_updates)
         Routes.SETTINGS_ABOUT -> stringResource(R.string.settings_about)
         Routes.SETTINGS_RECEIVE -> "Recibir configuración"
+        Routes.PROFILES -> "Perfiles"
         else -> ""
     }
 }
@@ -83,6 +88,7 @@ fun AppRoot(container: AppContainer, settings: AppSettings?) {
     val backStack by nav.currentBackStackEntryAsState()
     val route = backStack?.destination?.route
     val section = Section.fromRoute(route)
+    val activeProfile by container.profiles.active.collectAsStateWithLifecycle(initialValue = null)
 
     // Comprobación de actualizaciones al iniciar (solo informa; nunca descarga sola).
     var availableUpdate by remember { mutableStateOf<String?>(null) }
@@ -110,6 +116,21 @@ fun AppRoot(container: AppContainer, settings: AppSettings?) {
                     Column {
                         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium)
                         Text("IPTV · TMDB · Premium", style = MaterialTheme.typography.bodySmall, color = WibColors.ElectricBlueLight)
+                    }
+                }
+                activeProfile?.let { p ->
+                    Row(
+                        Modifier.fillMaxWidth()
+                            .clickable { nav.navigate(Routes.PROFILES); scope.launch { drawerState.close() } }
+                            .padding(horizontal = 20.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        ProfileAvatar(p.emoji, p.color, 40.dp)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(p.name, style = MaterialTheme.typography.titleSmall)
+                            Text("Cambiar perfil", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
                 HorizontalDivider()
@@ -145,6 +166,11 @@ fun AppRoot(container: AppContainer, settings: AppSettings?) {
                         }
                     },
                     actions = {
+                        if (section != null) activeProfile?.let { p ->
+                            Box(Modifier.padding(end = 4.dp).clickable { nav.navigate(Routes.PROFILES) }) {
+                                ProfileAvatar(p.emoji, p.color, 34.dp)
+                            }
+                        }
                         if (section == Section.HOME || section == Section.MOVIES || section == Section.SERIES) {
                             IconButton(onClick = { nav.navigate(Routes.TMDB_SEARCH) }) {
                                 Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.action_search))
@@ -224,6 +250,7 @@ fun AppRoot(container: AppContainer, settings: AppSettings?) {
                 composable(Routes.SETTINGS_UPDATES) { UpdatesScreen() }
                 composable(Routes.SETTINGS_ABOUT) { AboutScreen() }
                 composable(Routes.SETTINGS_RECEIVE) { ReceiveScreen() }
+                composable(Routes.PROFILES) { ProfilesScreen(onPicked = { nav.popBackStack() }) }
             }
         }
     }

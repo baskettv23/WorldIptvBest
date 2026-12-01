@@ -61,9 +61,20 @@ data class ChannelEntity(
     val position: Int
 )
 
-@Entity(tableName = "favorites")
+@Entity(tableName = "profiles")
+data class ProfileEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val emoji: String,
+    /** Color ARGB del fondo del avatar. */
+    val color: Long,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "favorites", primaryKeys = ["profileId", "url"])
 data class FavoriteEntity(
-    @PrimaryKey val url: String,
+    val profileId: Long,
+    val url: String,
     val name: String,
     val logo: String?,
     val type: String,
@@ -74,9 +85,10 @@ data class FavoriteEntity(
     val addedAt: Long = System.currentTimeMillis()
 )
 
-@Entity(tableName = "history")
+@Entity(tableName = "history", primaryKeys = ["profileId", "url"])
 data class HistoryEntity(
-    @PrimaryKey val url: String,
+    val profileId: Long,
+    val url: String,
     val title: String,
     val logo: String?,
     val type: String,

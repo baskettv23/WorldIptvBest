@@ -12,6 +12,7 @@ import com.worldiptvbest.app.data.db.AppDatabase
 import com.worldiptvbest.app.data.db.FavoriteEntity
 import com.worldiptvbest.app.data.db.SourceType
 import com.worldiptvbest.app.data.iptv.PlaylistRepository
+import com.worldiptvbest.app.data.profiles.ProfileRepository
 import com.worldiptvbest.app.data.settings.AppSettings
 import com.worldiptvbest.app.data.settings.SettingsRepository
 import kotlinx.coroutines.Dispatchers
@@ -27,7 +28,8 @@ class BackupManager(
     private val db: AppDatabase,
     private val playlists: PlaylistRepository,
     private val settings: SettingsRepository,
-    private val secure: SecureStore
+    private val secure: SecureStore,
+    private val profiles: ProfileRepository
 ) {
     private val gson = GsonBuilder().setPrettyPrinting().create()
 
@@ -77,6 +79,7 @@ class BackupManager(
             addProperty("appVersion", BuildConfig.VERSION_NAME)
             addProperty("createdAt", System.currentTimeMillis())
             add("playlists", gson.toJsonTree(lists))
+            add("profiles", gson.toJsonTree(profiles.getAll()))
             add("favorites", gson.toJsonTree(db.favorites().getAll()))
             add("settings", gson.toJsonTree(settings.current()))
             if (includeSecrets) {
@@ -139,11 +142,29 @@ class BackupManager(
             s.get(SecureStore.RD_EXPIRES_AT)?.takeIf { !it.isJsonNull }?.asLong?.let { secure.putLong(SecureStore.RD_EXPIRES_AT, it) }
         }
 
+        // Perfiles: se reutilizan los que coinciden por nombre y emoji; el resto se crean.
+        val profileMap = mutableMapOf<Long, Long>()
+        val existingProfiles = profiles.getAll()
+        root.getAsJsonArray("profiles")?.forEach { el ->
+            runCatching {
+                val o = el.asJsonObject
+                val oldId = o.get("id").asLong
+                val name = o.get("name")?.asString ?: "Perfil"
+                val emoji = o.get("emoji")?.asString ?: "😎"
+                val color = o.get("color")?.asLong ?: com.worldiptvbest.app.data.db.AppDatabase.DEFAULT_PROFILE_COLOR
+                val match = existingProfiles.firstOrNull { it.name == name && it.emoji == emoji }
+                profileMap[oldId] = match?.id ?: profiles.create(name, emoji, color)
+            }
+        }
+        val activeProfile = profiles.currentId()
+
         var favCount = 0
         root.getAsJsonArray("favorites")?.forEach { el ->
             runCatching {
                 val o = el.asJsonObject
+                val oldProfile = o.get("profileId")?.takeIf { !it.isJsonNull }?.asLong
                 val fav = FavoriteEntity(
+                    profileId = oldProfile?.let { profileMap[it] } ?: activeProfile,
                     url = o.get("url").asString,
                     name = o.get("name")?.asString ?: "Sin nombre",
                     logo = o.get("logo")?.takeIf { !it.isJsonNull }?.asString,

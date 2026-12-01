@@ -1,5 +1,11 @@
 # Historial de versiones
 
+## 1.4.0
+- **Perfiles** con avatares de emojis épicos y colores: cada perfil tiene sus propios favoritos, historial y «Seguir viendo».
+- Pantalla «¿Quién está viendo?» al abrir la app cuando hay varios perfiles; cambio rápido desde la barra superior o el menú lateral.
+- Los perfiles se incluyen en las copias de seguridad y en la transferencia por QR.
+- Lo que ya tenías pasa al perfil «Principal».
+
 ## 1.3.0
 - **Transferencia por QR** para instalar en Google TV / Android TV: en la TV abre *Ajustes → Recibir configuración (QR)* y escanéalo desde el móvil (*Ajustes → Enviar configuración a la TV*). Pasa listas, favoritos, ajustes y, si quieres, las claves de TMDB, Real-Debrid y TorBox.
 - Sin la app en el móvil: al escanear el QR con la cámara se abre un formulario web para enviar una lista y claves.

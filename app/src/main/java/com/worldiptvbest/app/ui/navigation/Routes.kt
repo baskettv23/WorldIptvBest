@@ -54,4 +54,5 @@ object Routes {
     const val SETTINGS_UPDATES = "settings/updates"
     const val SETTINGS_ABOUT = "settings/about"
     const val SETTINGS_RECEIVE = "settings/receive"
+    const val PROFILES = "profiles"
 }
