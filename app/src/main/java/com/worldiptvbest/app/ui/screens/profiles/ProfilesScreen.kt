@@ -37,6 +37,7 @@ import com.worldiptvbest.app.data.db.ProfileEntity
 import com.worldiptvbest.app.data.profiles.ProfileStyle
 import com.worldiptvbest.app.di.AppContainer
 import com.worldiptvbest.app.ui.AppViewModelProvider
+import com.worldiptvbest.app.ui.components.AnimatedEmoji
 import com.worldiptvbest.app.ui.theme.WibColors
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -80,7 +81,7 @@ fun ProfileAvatar(emoji: String, color: Long, size: Dp, modifier: Modifier = Mod
             .then(if (selected) Modifier.border(3.dp, WibColors.brandGradient, CircleShape) else Modifier),
         contentAlignment = Alignment.Center
     ) {
-        Text(emoji, fontSize = (size.value * 0.5f).sp)
+        AnimatedEmoji(emoji, size * 0.62f)
     }
 }
 
@@ -198,6 +199,9 @@ private fun ProfileEditor(
     var emoji by remember { mutableStateOf(initial?.emoji ?: ProfileStyle.emojis.random()) }
     var color by remember { mutableStateOf(initial?.color ?: ProfileStyle.colors.random()) }
     var confirmDelete by remember { mutableStateOf(false) }
+    var category by remember {
+        mutableIntStateOf(ProfileStyle.categories.indexOfFirst { it.second.contains(emoji) }.coerceAtLeast(0))
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -207,21 +211,36 @@ private fun ProfileEditor(
                 ProfileAvatar(emoji, color, 84.dp)
                 OutlinedTextField(name, { if (it.length <= 20) name = it }, label = { Text("Nombre") }, singleLine = true)
                 Text("Elige tu emoji", style = MaterialTheme.typography.labelLarge, modifier = Modifier.fillMaxWidth())
+                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                    items(ProfileStyle.categories.size) { i ->
+                        FilterChip(
+                            selected = i == category,
+                            onClick = { category = i },
+                            label = { Text(ProfileStyle.categories[i].first) }
+                        )
+                    }
+                }
                 LazyVerticalGrid(
-                    columns = GridCells.Adaptive(44.dp),
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp),
+                    columns = GridCells.Adaptive(48.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    items(ProfileStyle.emojis) { e ->
+                    items(ProfileStyle.categories[category].second, key = { it }) { e ->
                         Box(
-                            Modifier.size(44.dp).clip(CircleShape)
+                            Modifier.size(48.dp).clip(CircleShape)
                                 .background(if (e == emoji) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
                                 .clickable { emoji = e },
                             contentAlignment = Alignment.Center
-                        ) { Text(e, fontSize = 24.sp) }
+                        ) { AnimatedEmoji(e, 34.dp) }
                     }
                 }
+                Text(
+                    "Emojis animados: Noto Animated Emoji de Google (CC BY 4.0).",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth()
+                )
                 Text("Color", style = MaterialTheme.typography.labelLarge, modifier = Modifier.fillMaxWidth())
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
                     ProfileStyle.colors.take(5).forEach { col -> ColorDot(col, col == color) { color = col } }

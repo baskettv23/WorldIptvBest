@@ -1,5 +1,9 @@
 # Historial de versiones
 
+## 1.5.0
+- Avatares de perfil **animados** estilo Telegram (Noto Animated Emoji de Google, CC BY 4.0).
+- Paquetes de emojis por categorías: Épicos, Deportes, Galaxia, Animales, Gaming, Comida y Banderas (más de 170).
+
 ## 1.4.0
 - **Perfiles** con avatares de emojis épicos y colores: cada perfil tiene sus propios favoritos, historial y «Seguir viendo».
 - Pantalla «¿Quién está viendo?» al abrir la app cuando hay varios perfiles; cambio rápido desde la barra superior o el menú lateral.
