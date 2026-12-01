@@ -110,6 +110,17 @@ data class EpgProgramEntity(
     val description: String?
 )
 
+@Entity(tableName = "addons")
+data class AddonEntity(
+    /** URL del manifest.json */
+    @PrimaryKey val url: String,
+    val manifestId: String,
+    val name: String,
+    val manifestJson: String,
+    val enabled: Boolean,
+    val installedAt: Long
+)
+
 /** Resultado agregado para la vista de series. */
 data class SeriesSummary(
     val seriesName: String,

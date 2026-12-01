@@ -1,5 +1,11 @@
 # Historial de versiones
 
+## 1.6.0
+- **Add-ons** compatibles con el formato de Stremio: instálalos por URL (manifest.json o stremio://), actívalos, actualízalos o elimínalos.
+- Catálogos de los add-ons con fichas, temporadas y episodios.
+- «Fuentes de add-ons» en las fichas de TMDB (películas y episodios): enlaces directos se reproducen al instante; los torrents se resuelven con Real-Debrid o TorBox.
+- La app no incluye ningún add-on.
+
 ## 1.5.0
 - Avatares de perfil **animados** estilo Telegram (Noto Animated Emoji de Google, CC BY 4.0).
 - Paquetes de emojis por categorías: Épicos, Deportes, Galaxia, Animales, Gaming, Comida y Banderas (más de 170).

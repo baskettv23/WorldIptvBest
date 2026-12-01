@@ -84,8 +84,12 @@ data class TmdbDetails(
     @SerializedName("seasons") val seasons: List<TmdbSeasonSummary>? = null,
     @SerializedName("status") val status: String? = null,
     @SerializedName("credits") val credits: TmdbCredits? = null,
-    @SerializedName("videos") val videos: TmdbVideos? = null
+    @SerializedName("videos") val videos: TmdbVideos? = null,
+    @SerializedName("imdb_id") val imdbIdField: String? = null,
+    @SerializedName("external_ids") val externalIds: TmdbExternalIds? = null
 ) {
+    /** Id de IMDb (tt…), necesario para pedir fuentes a los add-ons. */
+    val imdbId: String? get() = (imdbIdField ?: externalIds?.imdbId)?.takeIf { it.startsWith("tt") }
     val displayTitle: String get() = title ?: name ?: ""
     val originalDisplayTitle: String? get() = originalTitle ?: originalName
     val year: String? get() = (releaseDate ?: firstAirDate)?.take(4)?.takeIf { it.length == 4 }
@@ -101,6 +105,8 @@ data class TmdbDetails(
             )
             ?.firstOrNull()?.key
 }
+
+data class TmdbExternalIds(@SerializedName("imdb_id") val imdbId: String? = null)
 
 data class TmdbEpisode(
     @SerializedName("episode_number") val episodeNumber: Int,

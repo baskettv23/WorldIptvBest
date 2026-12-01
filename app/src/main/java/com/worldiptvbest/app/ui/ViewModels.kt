@@ -24,6 +24,10 @@ import com.worldiptvbest.app.ui.screens.settings.UpdatesViewModel
 import com.worldiptvbest.app.ui.screens.torrents.TorrentsViewModel
 import com.worldiptvbest.app.ui.screens.transfer.ReceiveViewModel
 import com.worldiptvbest.app.ui.screens.profiles.ProfilesViewModel
+import com.worldiptvbest.app.ui.screens.addons.AddonCatalogsViewModel
+import com.worldiptvbest.app.ui.screens.addons.AddonMetaViewModel
+import com.worldiptvbest.app.ui.screens.addons.AddonsViewModel
+import com.worldiptvbest.app.ui.screens.addons.StreamsViewModel
 
 private fun CreationExtras.container(): AppContainer =
     (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as WorldApp).container
@@ -48,5 +52,9 @@ object AppViewModelProvider {
         initializer { BrowserViewModel(container()) }
         initializer { ReceiveViewModel(container()) }
         initializer { ProfilesViewModel(container()) }
+        initializer { AddonsViewModel(container()) }
+        initializer { AddonCatalogsViewModel(container()) }
+        initializer { AddonMetaViewModel(container()) }
+        initializer { StreamsViewModel(container()) }
     }
 }

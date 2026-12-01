@@ -110,6 +110,21 @@ interface ChannelDao {
 }
 
 @Dao
+interface AddonDao {
+    @Query("SELECT * FROM addons ORDER BY installedAt ASC")
+    fun observeAll(): Flow<List<AddonEntity>>
+
+    @Query("SELECT * FROM addons ORDER BY installedAt ASC")
+    suspend fun getAll(): List<AddonEntity>
+
+    @Upsert
+    suspend fun upsert(addon: AddonEntity)
+
+    @Query("DELETE FROM addons WHERE url = :url")
+    suspend fun delete(url: String)
+}
+
+@Dao
 interface ProfileDao {
     @Query("SELECT * FROM profiles ORDER BY createdAt ASC")
     fun observeAll(): Flow<List<ProfileEntity>>

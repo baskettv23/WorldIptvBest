@@ -81,7 +81,7 @@ interface TmdbApi {
     suspend fun movie(
         @Path("id") id: Int,
         @Query("language") language: String,
-        @Query("append_to_response") append: String = "credits,videos",
+        @Query("append_to_response") append: String = "credits,videos,external_ids",
         @Query("include_video_language") videoLanguages: String = "es,en,null"
     ): TmdbDetails
 
@@ -89,7 +89,7 @@ interface TmdbApi {
     suspend fun tv(
         @Path("id") id: Int,
         @Query("language") language: String,
-        @Query("append_to_response") append: String = "credits,videos",
+        @Query("append_to_response") append: String = "credits,videos,external_ids",
         @Query("include_video_language") videoLanguages: String = "es,en,null"
     ): TmdbDetails
 

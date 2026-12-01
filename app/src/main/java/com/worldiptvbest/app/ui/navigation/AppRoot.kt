@@ -29,6 +29,9 @@ import com.worldiptvbest.app.data.update.UpdateCheck
 import com.worldiptvbest.app.di.AppContainer
 import com.worldiptvbest.app.ui.components.LogoMark
 import com.worldiptvbest.app.ui.screens.browser.BrowserScreen
+import com.worldiptvbest.app.ui.screens.addons.AddonCatalogsScreen
+import com.worldiptvbest.app.ui.screens.addons.AddonMetaScreen
+import com.worldiptvbest.app.ui.screens.addons.AddonsScreen
 import com.worldiptvbest.app.ui.screens.detail.MovieDetailScreen
 import com.worldiptvbest.app.ui.screens.detail.SeriesDetailScreen
 import com.worldiptvbest.app.ui.screens.detail.TmdbDetailScreen
@@ -76,6 +79,8 @@ private fun titleFor(route: String?): String {
         Routes.SETTINGS_ABOUT -> stringResource(R.string.settings_about)
         Routes.SETTINGS_RECEIVE -> "Recibir configuración"
         Routes.PROFILES -> "Perfiles"
+        Routes.ADDON_CATALOGS -> "Catálogos"
+        Routes.ADDON_META -> "Detalle"
         else -> ""
     }
 }
@@ -219,6 +224,27 @@ fun AppRoot(container: AppContainer, settings: AppSettings?) {
                 composable(Section.PREMIUM.route) { PremiumScreen() }
                 composable(Section.HISTORY.route) { HistoryScreen() }
                 composable(Section.BROWSER.route) { BrowserScreen() }
+                composable(Section.ADDONS.route) { AddonsScreen(onOpenCatalogs = { nav.navigate(Routes.addonCatalogs(it)) }) }
+                composable(Routes.ADDON_CATALOGS, arguments = listOf(navArgument("url") { type = NavType.StringType })) { entry ->
+                    AddonCatalogsScreen(
+                        url = entry.arguments?.getString("url").orEmpty(),
+                        onOpenMeta = { type, id, src -> nav.navigate(Routes.addonMeta(type, id, src)) }
+                    )
+                }
+                composable(
+                    Routes.ADDON_META,
+                    arguments = listOf(
+                        navArgument("type") { type = NavType.StringType },
+                        navArgument("id") { type = NavType.StringType },
+                        navArgument("src") { type = NavType.StringType; nullable = true; defaultValue = null }
+                    )
+                ) { entry ->
+                    AddonMetaScreen(
+                        type = entry.arguments?.getString("type").orEmpty(),
+                        id = entry.arguments?.getString("id").orEmpty(),
+                        src = entry.arguments?.getString("src")
+                    )
+                }
                 composable(Section.SETTINGS.route) {
                     SettingsScreen(
                         onOpenPlaylists = toPlaylists,

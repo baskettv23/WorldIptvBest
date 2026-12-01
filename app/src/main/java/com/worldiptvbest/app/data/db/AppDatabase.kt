@@ -11,18 +11,20 @@ import androidx.sqlite.db.SupportSQLiteDatabase
     entities = [
         PlaylistEntity::class,
         ProfileEntity::class,
+        AddonEntity::class,
         ChannelEntity::class,
         FavoriteEntity::class,
         HistoryEntity::class,
         EpgProgramEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun playlists(): PlaylistDao
     abstract fun channels(): ChannelDao
     abstract fun profiles(): ProfileDao
+    abstract fun addons(): AddonDao
     abstract fun favorites(): FavoriteDao
     abstract fun history(): HistoryDao
     abstract fun epg(): EpgDao
@@ -30,6 +32,16 @@ abstract class AppDatabase : RoomDatabase() {
     companion object {
         /** Color del perfil creado por defecto. */
         const val DEFAULT_PROFILE_COLOR = 0xFF1E90FFL
+
+        /** v3: add-ons instalados. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `addons` (`url` TEXT NOT NULL, `manifestId` TEXT NOT NULL, `name` TEXT NOT NULL, " +
+                        "`manifestJson` TEXT NOT NULL, `enabled` INTEGER NOT NULL, `installedAt` INTEGER NOT NULL, PRIMARY KEY(`url`))"
+                )
+            }
+        }
 
         /** v2: perfiles; favoritos e historial pasan a ser por perfil (lo existente va al perfil 1). */
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -70,7 +82,7 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun build(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, "world_iptvbest.db")
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .fallbackToDestructiveMigrationOnDowngrade()
                 .build()
     }

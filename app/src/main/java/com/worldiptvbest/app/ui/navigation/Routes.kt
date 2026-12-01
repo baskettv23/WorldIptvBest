@@ -14,6 +14,7 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Tv
 import androidx.compose.material.icons.outlined.TravelExplore
+import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.worldiptvbest.app.R
 
@@ -26,6 +27,7 @@ enum class Section(val route: String, @StringRes val label: Int, val icon: Image
     PLAYLISTS("playlists", R.string.nav_playlists, Icons.AutoMirrored.Outlined.PlaylistPlay),
     TORRENTS("torrents", R.string.nav_torrents, Icons.Outlined.SwapVert),
     PREMIUM("premium", R.string.nav_premium, Icons.Outlined.Cloud),
+    ADDONS("addons", R.string.nav_addons, Icons.Outlined.Extension),
     HISTORY("history", R.string.nav_history, Icons.Outlined.History),
     BROWSER("browser", R.string.nav_browser, Icons.Outlined.TravelExplore),
     SETTINGS("settings", R.string.nav_settings, Icons.Outlined.Settings);
@@ -55,4 +57,11 @@ object Routes {
     const val SETTINGS_ABOUT = "settings/about"
     const val SETTINGS_RECEIVE = "settings/receive"
     const val PROFILES = "profiles"
+
+    const val ADDON_CATALOGS = "addon_catalogs/{url}"
+    fun addonCatalogs(url: String) = "addon_catalogs/${Uri.encode(url)}"
+
+    const val ADDON_META = "addon_meta/{type}/{id}?src={src}"
+    fun addonMeta(type: String, id: String, src: String?) =
+        "addon_meta/${Uri.encode(type)}/${Uri.encode(id)}" + (src?.let { "?src=${Uri.encode(it)}" } ?: "")
 }

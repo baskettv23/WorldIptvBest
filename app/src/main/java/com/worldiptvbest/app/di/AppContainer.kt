@@ -6,6 +6,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import com.worldiptvbest.app.core.security.SecureStore
+import com.worldiptvbest.app.data.addons.AddonPlayback
+import com.worldiptvbest.app.data.addons.AddonRepository
 import com.worldiptvbest.app.data.backup.BackupManager
 import com.worldiptvbest.app.data.db.AppDatabase
 import com.worldiptvbest.app.data.epg.EpgRepository
@@ -40,6 +42,8 @@ class AppContainer(context: Context) {
     val tmdb = TmdbRepository(http, secureStore)
     val realDebrid = RealDebridRepository(http, secureStore)
     val torBox = TorBoxRepository(http, secureStore)
+    val addons = AddonRepository(http, database)
+    val addonPlayback = AddonPlayback(realDebrid, torBox)
     val legalTorrents = LegalTorrentsRepository(http, app.filesDir)
 
     val updates = UpdateRepository(app, http)

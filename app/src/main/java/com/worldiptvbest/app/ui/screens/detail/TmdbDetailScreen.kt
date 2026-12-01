@@ -32,6 +32,9 @@ import com.worldiptvbest.app.di.AppContainer
 import com.worldiptvbest.app.player.PlayerLauncher
 import com.worldiptvbest.app.ui.AppViewModelProvider
 import com.worldiptvbest.app.ui.components.*
+import com.worldiptvbest.app.ui.screens.addons.StreamsDialog
+import com.worldiptvbest.app.ui.screens.addons.StreamsSection
+import androidx.compose.foundation.clickable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
@@ -85,6 +88,7 @@ fun TmdbDetailScreen(
     val matches by vm.localMatches.collectAsStateWithLifecycle()
     val season by vm.season.collectAsStateWithLifecycle()
     val episodes by vm.seasonEpisodes.collectAsStateWithLifecycle()
+    var streamEpisode by remember { mutableStateOf<TmdbEpisode?>(null) }
 
     when (val s = state) {
         is Load.Loading, Load.Idle -> LoadingBox()
@@ -136,6 +140,7 @@ fun TmdbDetailScreen(
                         )
                     }
                 }
+                if (type != "tv" && d.imdbId != null) item { StreamsSection("movie", d.imdbId.orEmpty(), d.displayTitle) }
                 item { CastRow(d.credits?.cast) }
                 if (type == "tv" && !d.seasons.isNullOrEmpty()) {
                     item { SectionTitle(stringResource(R.string.detail_seasons)) }
@@ -155,6 +160,7 @@ fun TmdbDetailScreen(
                         is Load.Error -> item { ErrorBox(e.message) }
                         is Load.Success -> items(e.data, key = { it.episodeNumber }) { ep ->
                             ListItem(
+                                modifier = Modifier.focusHighlight().clickable(enabled = d.imdbId != null) { streamEpisode = ep },
                                 headlineContent = { Text("${ep.episodeNumber}. ${ep.name.orEmpty()}") },
                                 supportingContent = {
                                     Text(ep.overview.orEmpty(), maxLines = 3, overflow = TextOverflow.Ellipsis)
@@ -166,6 +172,12 @@ fun TmdbDetailScreen(
                         }
                         Load.Idle -> Unit
                     }
+                }
+            }
+            streamEpisode?.let { ep ->
+                val imdb = d.imdbId
+                if (imdb != null) {
+                    StreamsDialog("series", "$imdb:${ep.seasonNumber}:${ep.episodeNumber}", "${d.displayTitle} · T${ep.seasonNumber} E${ep.episodeNumber}") { streamEpisode = null }
                 }
             }
         }
