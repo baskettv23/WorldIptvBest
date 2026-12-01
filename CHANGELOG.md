@@ -1,5 +1,8 @@
 # Historial de versiones
 
+## 1.6.1
+- Se elimina el navegador web integrado.
+
 ## 1.6.0
 - **Add-ons** compatibles con el formato de Stremio: instálalos por URL (manifest.json o stremio://), actívalos, actualízalos o elimínalos.
 - Catálogos de los add-ons con fichas, temporadas y episodios.

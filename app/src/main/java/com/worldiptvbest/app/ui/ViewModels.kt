@@ -6,7 +6,6 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.worldiptvbest.app.WorldApp
 import com.worldiptvbest.app.di.AppContainer
-import com.worldiptvbest.app.ui.screens.browser.BrowserViewModel
 import com.worldiptvbest.app.ui.screens.detail.MovieDetailViewModel
 import com.worldiptvbest.app.ui.screens.detail.SeriesDetailViewModel
 import com.worldiptvbest.app.ui.screens.detail.TmdbDetailViewModel
@@ -49,7 +48,6 @@ object AppViewModelProvider {
         initializer { TmdbSearchViewModel(container()) }
         initializer { MovieDetailViewModel(container()) }
         initializer { SeriesDetailViewModel(container()) }
-        initializer { BrowserViewModel(container()) }
         initializer { ReceiveViewModel(container()) }
         initializer { ProfilesViewModel(container()) }
         initializer { AddonsViewModel(container()) }

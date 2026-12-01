@@ -28,7 +28,6 @@ import com.worldiptvbest.app.data.settings.AppSettings
 import com.worldiptvbest.app.data.update.UpdateCheck
 import com.worldiptvbest.app.di.AppContainer
 import com.worldiptvbest.app.ui.components.LogoMark
-import com.worldiptvbest.app.ui.screens.browser.BrowserScreen
 import com.worldiptvbest.app.ui.screens.addons.AddonCatalogsScreen
 import com.worldiptvbest.app.ui.screens.addons.AddonMetaScreen
 import com.worldiptvbest.app.ui.screens.addons.AddonsScreen
@@ -111,8 +110,6 @@ fun AppRoot(container: AppContainer, settings: AppSettings?) {
 
     ModalNavigationDrawer(
         drawerState = drawerState,
-        // En el navegador el gesto de deslizar se reserva para la página web; el menú se abre con ☰.
-        gesturesEnabled = drawerState.isOpen || section != Section.BROWSER,
         drawerContent = {
             ModalDrawerSheet {
                 Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -223,7 +220,6 @@ fun AppRoot(container: AppContainer, settings: AppSettings?) {
                 composable(Section.TORRENTS.route) { TorrentsScreen() }
                 composable(Section.PREMIUM.route) { PremiumScreen() }
                 composable(Section.HISTORY.route) { HistoryScreen() }
-                composable(Section.BROWSER.route) { BrowserScreen() }
                 composable(Section.ADDONS.route) { AddonsScreen(onOpenCatalogs = { nav.navigate(Routes.addonCatalogs(it)) }) }
                 composable(Routes.ADDON_CATALOGS, arguments = listOf(navArgument("url") { type = NavType.StringType })) { entry ->
                     AddonCatalogsScreen(

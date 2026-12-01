@@ -13,7 +13,6 @@ import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Tv
-import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.worldiptvbest.app.R
@@ -29,7 +28,6 @@ enum class Section(val route: String, @StringRes val label: Int, val icon: Image
     PREMIUM("premium", R.string.nav_premium, Icons.Outlined.Cloud),
     ADDONS("addons", R.string.nav_addons, Icons.Outlined.Extension),
     HISTORY("history", R.string.nav_history, Icons.Outlined.History),
-    BROWSER("browser", R.string.nav_browser, Icons.Outlined.TravelExplore),
     SETTINGS("settings", R.string.nav_settings, Icons.Outlined.Settings);
 
     companion object {
