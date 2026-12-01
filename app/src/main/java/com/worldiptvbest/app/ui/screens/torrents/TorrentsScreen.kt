@@ -32,7 +32,7 @@ import com.worldiptvbest.app.core.util.Load
 import com.worldiptvbest.app.core.util.toLoad
 import com.worldiptvbest.app.data.realdebrid.rdStatusLabel
 import com.worldiptvbest.app.data.torbox.tbStateLabel
-import com.worldiptvbest.app.data.torrents.ArchiveTorrentSource
+import com.worldiptvbest.app.data.torrents.TorrentEngine
 import com.worldiptvbest.app.data.torrents.LegalTorrent
 import com.worldiptvbest.app.di.AppContainer
 import com.worldiptvbest.app.ui.AppViewModelProvider
@@ -55,7 +55,9 @@ data class TaskItem(
 
 class TorrentsViewModel(private val c: AppContainer) : ViewModel() {
     val query = MutableStateFlow("")
-    val category = MutableStateFlow(ArchiveTorrentSource.Category.MOVIES)
+    val engine = MutableStateFlow(TorrentEngine.ARCHIVE)
+    val category = MutableStateFlow(c.legalTorrents.defaultCategory(TorrentEngine.ARCHIVE))
+    fun categories(e: TorrentEngine) = c.legalTorrents.categories(e)
     val results = MutableStateFlow<Load<List<LegalTorrent>>>(Load.Idle)
     val sending = MutableStateFlow<Set<String>>(emptySet())
     val message = MutableStateFlow<String?>(null)
@@ -70,12 +72,20 @@ class TorrentsViewModel(private val c: AppContainer) : ViewModel() {
     fun search() {
         viewModelScope.launch {
             results.value = Load.Loading
-            results.value = c.legalTorrents.search(query.value, category.value).toLoad()
+            results.value = c.legalTorrents.search(engine.value, query.value, category.value).toLoad()
         }
     }
 
-    fun setCategory(cat: ArchiveTorrentSource.Category) {
+    fun setCategory(cat: String) {
         category.value = cat; search()
+    }
+
+    fun setEngine(e: TorrentEngine) {
+        if (engine.value == e) return
+        engine.value = e
+        category.value = c.legalTorrents.defaultCategory(e)
+        results.value = Load.Idle
+        search()
     }
 
     fun sendToRealDebrid(t: LegalTorrent) = send(t, "Real-Debrid") { bytes -> c.realDebrid.addTorrentFile(bytes).map { } }
@@ -168,6 +178,7 @@ fun TorrentsScreen(vm: TorrentsViewModel = viewModel(factory = AppViewModelProvi
 private fun SourcesTab(vm: TorrentsViewModel) {
     val context = LocalContext.current
     val query by vm.query.collectAsStateWithLifecycle()
+    val engine by vm.engine.collectAsStateWithLifecycle()
     val category by vm.category.collectAsStateWithLifecycle()
     val results by vm.results.collectAsStateWithLifecycle()
     val sending by vm.sending.collectAsStateWithLifecycle()
@@ -183,9 +194,20 @@ private fun SourcesTab(vm: TorrentsViewModel) {
             keyboardActions = KeyboardActions(onSearch = { vm.search() }),
             modifier = Modifier.fillMaxWidth().padding(12.dp)
         )
+        Text(
+            "Motor de búsqueda",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 12.dp)
+        )
         LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(ArchiveTorrentSource.Category.entries) { cat ->
-                FilterChip(selected = cat == category, onClick = { vm.setCategory(cat) }, label = { Text(cat.label) })
+            items(TorrentEngine.entries) { e ->
+                FilterChip(selected = e == engine, onClick = { vm.setEngine(e) }, label = { Text(e.label) })
+            }
+        }
+        LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(vm.categories(engine)) { (key, label) ->
+                FilterChip(selected = key == category, onClick = { vm.setCategory(key) }, label = { Text(label) })
             }
         }
         Text(
@@ -206,12 +228,12 @@ private fun SourcesTab(vm: TorrentsViewModel) {
                         Column(Modifier.padding(12.dp)) {
                             Text(t.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Text(
-                                listOfNotNull(Format.bytes(t.sizeBytes), t.year, "${t.downloads} descargas", t.source).joinToString(" · "),
+                                listOfNotNull(Format.bytes(t.sizeBytes), t.year, t.downloads.takeIf { it >= 0 }?.let { "$it descargas" }, t.source).joinToString(" · "),
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(t.availability, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                             t.license?.let {
-                                Text("Licencia: $it", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text((if (t.source == "Internet Archive") "Licencia: " else "Tipo: ") + it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                                 if (t.id in sending) {
@@ -223,7 +245,7 @@ private fun SourcesTab(vm: TorrentsViewModel) {
                                 Spacer(Modifier.weight(1f))
                                 IconButton(onClick = {
                                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(t.pageUrl)))
-                                }) { Icon(Icons.Outlined.OpenInBrowser, contentDescription = "Ver en archive.org") }
+                                }) { Icon(Icons.Outlined.OpenInBrowser, contentDescription = "Ver página original") }
                             }
                         }
                     }

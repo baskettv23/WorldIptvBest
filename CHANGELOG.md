@@ -1,5 +1,9 @@
 # Historial de versiones
 
+## 1.1.0
+- Nuevo motor de búsqueda de torrents legales: **Academic Torrents** (datasets, cursos, clases y artículos), con filtro por tipo.
+- Selector de motor en la sección Torrents (Internet Archive / Academic Torrents).
+
 ## 1.0.0 — Primera versión
 - Reproductor IPTV con Media3/ExoPlayer: HLS (M3U8), DASH, MPEG-TS y archivos progresivos.
 - Listas M3U/M3U8 por URL o archivo local; varias listas; editar, desactivar, actualizar y eliminar.

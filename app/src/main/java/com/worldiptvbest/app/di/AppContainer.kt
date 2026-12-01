@@ -12,7 +12,7 @@ import com.worldiptvbest.app.data.realdebrid.RealDebridRepository
 import com.worldiptvbest.app.data.settings.SettingsRepository
 import com.worldiptvbest.app.data.tmdb.TmdbRepository
 import com.worldiptvbest.app.data.torbox.TorBoxRepository
-import com.worldiptvbest.app.data.torrents.ArchiveTorrentSource
+import com.worldiptvbest.app.data.torrents.LegalTorrentsRepository
 import com.worldiptvbest.app.data.update.UpdateRepository
 
 /** Inyección de dependencias manual: un único punto de creación de módulos. */
@@ -31,7 +31,7 @@ class AppContainer(context: Context) {
     val tmdb = TmdbRepository(http, secureStore)
     val realDebrid = RealDebridRepository(http, secureStore)
     val torBox = TorBoxRepository(http, secureStore)
-    val legalTorrents = ArchiveTorrentSource(http)
+    val legalTorrents = LegalTorrentsRepository(http, app.filesDir)
 
     val updates = UpdateRepository(app, http)
     val backup = BackupManager(app, database, playlists, settings)

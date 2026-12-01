@@ -34,7 +34,7 @@
 | **TMDB** | Carteles, sinopsis, géneros, año, puntuación, reparto, tráilers, temporadas y episodios, tendencias, populares, búsqueda avanzada (tipo, género, año, puntuación, orden). |
 | **Real-Debrid** | OAuth oficial (flujo de dispositivo) o token privado, estado de la cuenta, torrents, enlaces, renovación automática del token y manejo de sesión caducada. |
 | **TorBox** | API key validada, estado de la cuenta y plan, torrents con estado y progreso, archivos y enlaces de reproducción. |
-| **Torrents** | Fuentes **legales** de Internet Archive (dominio público / Creative Commons): nombre, tamaño, disponibilidad, envío a Real-Debrid o TorBox y pestaña de tareas. |
+| **Torrents** | Dos motores **legales**: Internet Archive (dominio público / Creative Commons) y Academic Torrents (datasets, cursos y artículos): nombre, tamaño, disponibilidad, envío a Real-Debrid o TorBox y pestaña de tareas. |
 | **Biblioteca** | Favoritos, historial y «Seguir viendo». |
 | **Ajustes** | Listas, TMDB, Real-Debrid, TorBox, EPG, idioma (español / inglés), tema (oscuro / claro / sistema), reproductor, subtítulos, caché, historial, copia de seguridad, restaurar, información y actualizaciones. |
 | **Actualizaciones** | Consulta GitHub Releases, notas de versión, historial, descarga con verificación de firma y SHA-256. Nunca instala en silencio. |
@@ -189,6 +189,6 @@ Cada integración vive en su propio paquete con su API, modelos y repositorio, d
 
 ## Aviso legal
 
-World IptvBest es un **reproductor**: no incluye, vende ni enlaza listas, canales ni contenido protegido. Usa solo listas, enlaces y torrents que tengas derecho a ver. El módulo Torrents consulta exclusivamente obras de dominio público o con licencia Creative Commons de Internet Archive y no incluye trackers privados. Real-Debrid, TorBox, TMDB e Internet Archive son marcas de sus respectivos propietarios.
+World IptvBest es un **reproductor**: no incluye, vende ni enlaza listas, canales ni contenido protegido. Usa solo listas, enlaces y torrents que tengas derecho a ver. El módulo Torrents consulta exclusivamente obras de dominio público o con licencia Creative Commons de Internet Archive y contenido académico compartido legítimamente en Academic Torrents; no incluye trackers privados. Real-Debrid, TorBox, TMDB e Internet Archive son marcas de sus respectivos propietarios.
 
 Historial de cambios: [CHANGELOG.md](CHANGELOG.md).

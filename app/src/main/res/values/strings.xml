@@ -82,10 +82,10 @@
     <string name="detail_not_in_lists">No se encontró en tus listas IPTV.</string>
     <string name="torrents_tab_sources">Fuentes legales</string>
     <string name="torrents_tab_tasks">Tareas</string>
-    <string name="torrents_search_hint">Buscar en Internet Archive (dominio público / CC)</string>
+    <string name="torrents_search_hint">Buscar en fuentes legales</string>
     <string name="torrents_send_rd">Enviar a Real-Debrid</string>
     <string name="torrents_send_tb">Enviar a TorBox</string>
-    <string name="torrents_legal">Solo se consultan obras de dominio público o con licencia Creative Commons alojadas en Internet Archive. No se incluyen trackers privados ni fuentes no autorizadas.</string>
+    <string name="torrents_legal">Solo se consultan fuentes legales: obras de dominio público o con licencia Creative Commons de Internet Archive, y datasets, cursos y artículos de Academic Torrents. No se incluyen trackers privados ni fuentes no autorizadas.</string>
     <string name="premium_connected">Conectado</string>
     <string name="premium_not_connected">No conectado</string>
     <string name="update_check">Buscar actualizaciones</string>
