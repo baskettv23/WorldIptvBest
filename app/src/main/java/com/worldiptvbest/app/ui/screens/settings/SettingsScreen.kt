@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -101,7 +102,7 @@ fun SettingsScreen(
         LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(bottom = 32.dp)) {
             if (working) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             item { Header(stringResource(R.string.settings_section_content)) }
-            item { SettingItem(Icons.Outlined.PlaylistPlay, stringResource(R.string.settings_playlists), "M3U / M3U8 por URL o archivo", onOpenPlaylists) }
+            item { SettingItem(Icons.AutoMirrored.Outlined.PlaylistPlay, stringResource(R.string.settings_playlists), "M3U / M3U8 por URL o archivo", onOpenPlaylists) }
             item { SettingItem(Icons.Outlined.CalendarMonth, stringResource(R.string.settings_epg), "XMLTV global y por lista") { onOpen(com.worldiptvbest.app.ui.navigation.Routes.SETTINGS_EPG) } }
             item {
                 SwitchItem("Actualizar listas al abrir la app", "Si tienen más de 12 horas", s.autoRefreshPlaylists, vm::setAutoRefresh)

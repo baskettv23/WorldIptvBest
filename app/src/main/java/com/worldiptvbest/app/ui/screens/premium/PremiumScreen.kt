@@ -11,6 +11,8 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
+import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -242,7 +244,7 @@ private fun ConnectionHeader(connected: Boolean, title: String, onRefresh: () ->
         )
         if (connected) {
             IconButton(onClick = onRefresh) { Icon(Icons.Outlined.Sync, contentDescription = stringResource(R.string.action_refresh)) }
-            IconButton(onClick = onDisconnect) { Icon(Icons.Outlined.Logout, contentDescription = stringResource(R.string.action_disconnect)) }
+            IconButton(onClick = onDisconnect) { Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = stringResource(R.string.action_disconnect)) }
         }
     }
 }
@@ -415,7 +417,7 @@ private fun TorBoxTab(vm: PremiumViewModel) {
                                     headlineContent = { Text(f.shortName ?: f.name.orEmpty(), maxLines = 2, overflow = TextOverflow.Ellipsis) },
                                     supportingContent = { Text(Format.bytes(f.size)) },
                                     leadingContent = {
-                                        Icon(if (f.isVideo) Icons.Outlined.Movie else Icons.Outlined.InsertDriveFile, contentDescription = null)
+                                        Icon(if (f.isVideo) Icons.Outlined.Movie else Icons.AutoMirrored.Outlined.InsertDriveFile, contentDescription = null)
                                     },
                                     trailingContent = {
                                         if (ready && f.isVideo) Icon(Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.action_play))

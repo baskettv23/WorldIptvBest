@@ -9,7 +9,7 @@ import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.LiveTv
 import androidx.compose.material.icons.outlined.Movie
-import androidx.compose.material.icons.outlined.PlaylistPlay
+import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Tv
@@ -22,7 +22,7 @@ enum class Section(val route: String, @StringRes val label: Int, val icon: Image
     MOVIES("movies", R.string.nav_movies, Icons.Outlined.Movie),
     SERIES("series", R.string.nav_series, Icons.Outlined.Tv),
     FAVORITES("favorites", R.string.nav_favorites, Icons.Outlined.Favorite),
-    PLAYLISTS("playlists", R.string.nav_playlists, Icons.Outlined.PlaylistPlay),
+    PLAYLISTS("playlists", R.string.nav_playlists, Icons.AutoMirrored.Outlined.PlaylistPlay),
     TORRENTS("torrents", R.string.nav_torrents, Icons.Outlined.SwapVert),
     PREMIUM("premium", R.string.nav_premium, Icons.Outlined.Cloud),
     HISTORY("history", R.string.nav_history, Icons.Outlined.History),

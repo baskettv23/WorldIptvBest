@@ -44,13 +44,13 @@ interface ChannelDao {
         """
         SELECT c.* FROM channels c INNER JOIN playlists p ON p.id = c.playlistId
         WHERE p.enabled = 1 AND c.type = :type
-          AND (:group IS NULL OR c.groupTitle = :group)
+          AND (:grp IS NULL OR c.groupTitle = :grp)
           AND (:query = '' OR c.name LIKE '%' || :query || '%')
         ORDER BY c.playlistId, c.position
-        LIMIT :limit
+        LIMIT :maxItems
         """
     )
-    fun observe(type: String, group: String?, query: String, limit: Int): Flow<List<ChannelEntity>>
+    fun observe(type: String, grp: String?, query: String, maxItems: Int): Flow<List<ChannelEntity>>
 
     @Query(
         """
@@ -65,13 +65,13 @@ interface ChannelDao {
         SELECT c.seriesName AS seriesName, MAX(c.logo) AS logo, COUNT(*) AS episodes
         FROM channels c INNER JOIN playlists p ON p.id = c.playlistId
         WHERE p.enabled = 1 AND c.type = 'SERIES' AND c.seriesName IS NOT NULL
-          AND (:group IS NULL OR c.groupTitle = :group)
+          AND (:grp IS NULL OR c.groupTitle = :grp)
           AND (:query = '' OR c.seriesName LIKE '%' || :query || '%')
         GROUP BY c.seriesName ORDER BY c.seriesName COLLATE NOCASE
-        LIMIT :limit
+        LIMIT :maxItems
         """
     )
-    fun observeSeries(group: String?, query: String, limit: Int): Flow<List<SeriesSummary>>
+    fun observeSeries(grp: String?, query: String, maxItems: Int): Flow<List<SeriesSummary>>
 
     @Query(
         """
@@ -86,10 +86,10 @@ interface ChannelDao {
         """
         SELECT c.* FROM channels c INNER JOIN playlists p ON p.id = c.playlistId
         WHERE p.enabled = 1 AND c.type = :type AND (c.name LIKE '%' || :query || '%' OR c.seriesName LIKE '%' || :query || '%')
-        ORDER BY c.name LIMIT :limit
+        ORDER BY c.name LIMIT :maxItems
         """
     )
-    suspend fun searchByType(type: String, query: String, limit: Int): List<ChannelEntity>
+    suspend fun searchByType(type: String, query: String, maxItems: Int): List<ChannelEntity>
 
     @Query(
         """
@@ -153,8 +153,8 @@ interface HistoryDao {
     @Query("DELETE FROM history")
     suspend fun clear()
 
-    @Query("DELETE FROM history WHERE watchedAt < :before")
-    suspend fun deleteOlderThan(before: Long)
+    @Query("DELETE FROM history WHERE watchedAt < :cutoff")
+    suspend fun deleteOlderThan(cutoff: Long)
 }
 
 @Dao
@@ -165,11 +165,11 @@ interface EpgDao {
     @Query("DELETE FROM epg_programs")
     suspend fun clear()
 
-    @Query("DELETE FROM epg_programs WHERE stop < :time")
-    suspend fun deleteEndedBefore(time: Long)
+    @Query("DELETE FROM epg_programs WHERE stop < :endTime")
+    suspend fun deleteEndedBefore(endTime: Long)
 
-    @Query("SELECT * FROM epg_programs WHERE channelId = :channelId AND stop > :now ORDER BY start LIMIT :limit")
-    suspend fun upcoming(channelId: String, now: Long, limit: Int): List<EpgProgramEntity>
+    @Query("SELECT * FROM epg_programs WHERE channelId = :channelId AND stop > :now ORDER BY start LIMIT :maxItems")
+    suspend fun upcoming(channelId: String, now: Long, maxItems: Int): List<EpgProgramEntity>
 
     @Query("SELECT * FROM epg_programs WHERE channelId IN (:channelIds) AND start <= :now AND stop > :now")
     suspend fun current(channelIds: List<String>, now: Long): List<EpgProgramEntity>
