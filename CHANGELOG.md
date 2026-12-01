@@ -1,5 +1,9 @@
 # Historial de versiones
 
+## 1.2.0
+- Nuevo **Navegador** (menú lateral): busca en DuckDuckGo, Google o Bing, o escribe una dirección. Atrás, adelante, recargar e inicio.
+- Si abres un enlace .m3u/.m3u8, puedes añadirlo directamente como lista IPTV.
+
 ## 1.1.0
 - Nuevo motor de búsqueda de torrents legales: **Academic Torrents** (datasets, cursos, clases y artículos), con filtro por tipo.
 - Selector de motor en la sección Torrents (Internet Archive / Academic Torrents).

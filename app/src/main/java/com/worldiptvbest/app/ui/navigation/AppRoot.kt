@@ -28,6 +28,7 @@ import com.worldiptvbest.app.data.settings.AppSettings
 import com.worldiptvbest.app.data.update.UpdateCheck
 import com.worldiptvbest.app.di.AppContainer
 import com.worldiptvbest.app.ui.components.LogoMark
+import com.worldiptvbest.app.ui.screens.browser.BrowserScreen
 import com.worldiptvbest.app.ui.screens.detail.MovieDetailScreen
 import com.worldiptvbest.app.ui.screens.detail.SeriesDetailScreen
 import com.worldiptvbest.app.ui.screens.detail.TmdbDetailScreen
@@ -187,6 +188,7 @@ fun AppRoot(container: AppContainer, settings: AppSettings?) {
                 composable(Section.TORRENTS.route) { TorrentsScreen() }
                 composable(Section.PREMIUM.route) { PremiumScreen() }
                 composable(Section.HISTORY.route) { HistoryScreen() }
+                composable(Section.BROWSER.route) { BrowserScreen() }
                 composable(Section.SETTINGS.route) {
                     SettingsScreen(
                         onOpenPlaylists = toPlaylists,
